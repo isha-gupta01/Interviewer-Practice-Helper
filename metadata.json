@@ -1,0 +1,7 @@
+{
+  "name": "TalentIQ Agent",
+  "description": "An intelligent, adaptive AI interviewer powered by Isha Gupta. Features voice interaction, persona adaptability, and comprehensive feedback scoring.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
