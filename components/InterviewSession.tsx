@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { UserProfile, Message, InterviewFeedback, SpeechRecognition, SpeechRecognitionEvent,SpeechRecognitionErrorEvent } from '../types';
+import { UserProfile, Message, InterviewFeedback, SpeechRecognition, SpeechRecognitionEvent, SpeechRecognitionErrorEvent } from '../types';
 import { InterviewService } from '../services/geminiService';
 import { Visualizer } from './Visualizer';
 
@@ -48,8 +48,8 @@ export const InterviewSession: React.FC<InterviewSessionProps> = ({ profile, onE
 
     // Setup Speech Recognition
     const SpeechRecognitionCtor =
-  (window as WindowWithSpeech).webkitSpeechRecognition ||
-  (window as WindowWithSpeech).SpeechRecognition;
+      (window as WindowWithSpeech).webkitSpeechRecognition ||
+      (window as WindowWithSpeech).SpeechRecognition;
 
 
     if (!SpeechRecognitionCtor) {
@@ -57,26 +57,27 @@ export const InterviewSession: React.FC<InterviewSessionProps> = ({ profile, onE
       return;
     }
 
-recognitionRef.current = new (SpeechRecognitionCtor as { new(): SpeechRecognition })();
+    recognitionRef.current = new (SpeechRecognitionCtor as { new(): SpeechRecognition })();
     recognitionRef.current.continuous = false;
     recognitionRef.current.interimResults = true;
-    recognitionRef.current.lang = 'en-US';
+    recognitionRef.current.lang = 'en-IN';
 
     recognitionRef.current.onresult = (event: SpeechRecognitionEvent) => {
       let interimTranscript = '';
       for (let i = event.resultIndex; i < event.results.length; ++i) {
         if (event.results[i].isFinal) {
-          handleUserResponse(event.results[i][0].transcript);
+          interimTranscript += event.results[i][0].transcript;
         } else {
           interimTranscript += event.results[i][0].transcript;
         }
+
       }
       setTranscript(interimTranscript);
     };
 
     recognitionRef.current.onerror = (e: SpeechRecognitionErrorEvent) => {
-  console.error('Speech recognition error:', e.error, e.message);
-};
+      console.error('Speech recognition error:', e.error, e.message);
+    };
 
 
     recognitionRef.current.onend = () => {
@@ -108,7 +109,7 @@ recognitionRef.current = new (SpeechRecognitionCtor as { new(): SpeechRecognitio
     const utterance = new SpeechSynthesisUtterance(text);
     // Try to find a good voice
     const voices = synthRef.current.getVoices();
-    const preferredVoice = voices.find(v => v.name.includes('Google US English')) || voices.find(v => v.lang === 'en-US');
+    const preferredVoice = voices.find(v => v.name.includes('india')) || voices.find(v => v.lang === 'en-IN');
     if (preferredVoice) utterance.voice = preferredVoice;
 
     utterance.rate = 1.1; // Slightly faster for efficiency
@@ -116,27 +117,36 @@ recognitionRef.current = new (SpeechRecognitionCtor as { new(): SpeechRecognitio
     synthRef.current.speak(utterance);
   };
 
-const startListening = () => {
-  if (status === 'SPEAKING') {
-    synthRef.current.cancel();
-  }
+  const startListening = () => {
+    if (status === 'SPEAKING') {
+      synthRef.current.cancel();
+    }
 
-  setTranscript('');
-  setStatus('LISTENING');
+    setTranscript('');
+    setStatus('LISTENING');
 
-  try {
-    recognitionRef.current?.start();
-  } catch (e) {
-    console.warn("Recognition already running",e);
-  }
-};
-
-
-  const stopListening = () => {
-    if (recognitionRef.current) {
-      recognitionRef.current.stop();
+    try {
+      recognitionRef.current?.start();
+    } catch (e) {
+      console.warn("Recognition already running", e);
     }
   };
+
+  const toggleListening = () => {
+    if (status === 'LISTENING') {
+      stopListening();
+      setStatus('IDLE');
+      return;
+    }
+
+    startListening();
+  };
+
+  const stopListening = () => {
+    recognitionRef.current?.stop();
+    setTranscript('');
+  };
+
 
   const handleUserResponse = async (text: string) => {
     if (!text.trim()) return;
@@ -227,9 +237,7 @@ const startListening = () => {
       {/* Controls */}
       <div className="bg-slate-800 border-x border-b border-slate-700 rounded-b-2xl p-4 flex items-center gap-4">
         <button
-          onClick={startListening}
-          onTouchStart={startListening}
-          onTouchEnd={stopListening}
+          onClick={toggleListening}
           className={`shrink-0 w-14 h-14 rounded-full flex items-center justify-center transition-all transform shadow-lg ${status === 'LISTENING'
             ? 'bg-red-500 scale-110 ring-4 ring-red-500/30'
             : 'bg-brand-600 hover:bg-brand-500 hover:scale-105'
