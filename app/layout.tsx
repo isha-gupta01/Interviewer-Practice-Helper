@@ -9,14 +9,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en ">
-      <body className="min-h-screen bg-linear-to-br from-brand-600 to-brand-800 flex flex-col items-center bg-dark-bg text-dark-text font-sans selection:bg-brand-500 selection:text-white overflow-x-hidden">
+      <head>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+        {/* <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/> */}
+      </head>
+      <body className="min-h-screen bg-linear-to-br from-brand-600 to-cyan-800 flex flex-col items-center bg-dark-bg text-dark-text font-sans selection:bg-brand-500 selection:text-white overflow-x-hidden">
         
         {/* Fixed Header with backdrop blur */}
         <header className="fixed top-0 left-0 w-full p-6 flex justify-between items-center z-50 bg-dark-bg/80 backdrop-blur-md border-b border-slate-800/50">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-linear-to-br from-brand-600 to-brand-800
- rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/20 border border-brand-400/20">
-              <i className="fa-solid fa-brain text-white text-xl"></i>
+ rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/20 border border-cyan-400">
+              <i className="fa-solid fa-brain text-cyan-400 text-xl"></i>
             </div>
             <div>
               <h1 className="text-xl font-bold tracking-tight text-white leading-tight">TalentIQ</h1>

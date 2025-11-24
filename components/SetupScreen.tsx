@@ -9,7 +9,7 @@ interface SetupScreenProps {
 type ExperienceLevel = 'Junior' | 'Mid' | 'Senior';
 
 export const SetupScreen: React.FC<SetupScreenProps> = ({ onStart }) => {
-  const [name, setName] = useState('');
+  const [name, setName] = useState('User');
   const [role, setRole] = useState<RoleType>('Software Engineer');
   const [experienceLevel, setExperienceLevel] = useState<ExperienceLevel>('Mid');
   const [resumeText, setResumeText] = useState('');
@@ -24,10 +24,10 @@ export const SetupScreen: React.FC<SetupScreenProps> = ({ onStart }) => {
   return (
     <div className="w-full max-w-2xl bg-dark-card/80 backdrop-blur-xl border border-slate-700/50 rounded-2xl shadow-2xl p-8 animate-fade-in">
       <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-900/50 border border-brand-500/30 mb-4 text-brand-400">
-          <i className="fa-solid fa-user-astronaut text-xl"></i>
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-900/50 border border-cyan-400 mb-4 text-brand-400">
+          <i className="fa-solid fa-user-astronaut text-xl text-cyan-400"></i>
         </div>
-        <h2 className="text-3xl font-bold text-white mb-2 tracking-tight">Design Your Interview</h2>
+        <h2 className="text-3xl font-bold mb-2 tracking-tight text-cyan-400">Design Your Interview</h2>
         <p className="text-slate-400 max-w-md mx-auto">Configure the AI persona and context to simulate a real-world Eightfold.ai screening process.</p>
       </div>
 
@@ -76,7 +76,7 @@ export const SetupScreen: React.FC<SetupScreenProps> = ({ onStart }) => {
                   onClick={() => setExperienceLevel(level as ExperienceLevel)}
                   className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                     experienceLevel === level
-                      ? 'bg-brand-600 text-white shadow-lg shadow-brand-500/20'
+                      ? 'bg-cyan-600 text-white  shadow-lg shadow-brand-500/20'
                       : 'text-slate-400 hover:text-white hover:bg-slate-800'
                   }`}
                 >
@@ -101,7 +101,7 @@ export const SetupScreen: React.FC<SetupScreenProps> = ({ onStart }) => {
 
         <button
           type="submit"
-          className="w-full bg-linear-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white font-bold py-4 rounded-xl shadow-lg shadow-brand-500/25 transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-3 group"
+          className="w-full border-b-blue-700 bg-linear-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white font-bold py-4 rounded-xl shadow-lg shadow-brand-500/25 transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-3 group"
         >
           <span>Start Assessment</span>
           <i className="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>

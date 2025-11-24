@@ -1,6 +1,6 @@
 export type AppState = 'SETUP' | 'INTERVIEW' | 'FEEDBACK';
 
-export type RoleType = 'Software Engineer' | 'Product Manager' | 'Sales Representative' | 'Data Scientist';
+export type RoleType = 'Software Engineer' | 'Product Manager' | 'Sales Representative' | 'Data Scientist' | 'Frontend Developer' | 'Backend Developer' | 'Full Stack Developer' | 'DevOps Engineer';
 
 export interface UserProfile {
   name: string;
